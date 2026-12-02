@@ -203,6 +203,11 @@ class LocalVpnService : VpnService() {
             // Rute DNS Virtual
             .addRoute("10.0.0.1", 32)
             .addRoute("fd00:1:fd00:1:fd00:1:fd00:1", 128)
+            // Intersepsi IPv6 DNS publik (Google & Cloudflare) agar tidak bypass VPN
+            .addRoute("2001:4860:4860::8888", 128)
+            .addRoute("2001:4860:4860::8844", 128)
+            .addRoute("2606:4700:4700::1111", 128)
+            .addRoute("2606:4700:4700::1001", 128)
 
             // --- INTERSEPSI DNS PUBLIK & DoH/DoT BLACKHOLE ---
             // Tangkap query DNS ke server DNS populer agar aplikasi tidak bisa membypass VPN

@@ -42,5 +42,7 @@ class VideoGateTest {
         closed("graph.facebook.com")
         closed("some-new-adnetwork.xyz")
         closed("random-sub.byteoversea.com")
+        closed("v16m-default.tiktokcdn.com")
+        closed("log.tiktokv.com")
     }
 }

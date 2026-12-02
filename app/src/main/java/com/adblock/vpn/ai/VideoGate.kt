@@ -31,7 +31,7 @@ object VideoGate {
     private val byteDanceSuffixes = listOf(
         "tmtreader.com", "ibyteimg.com", "ibytedtos.com", "byteintl.com", "byteintl.net",
         "byteoversea.com", "byteoversea.net", "isnssdk.com", "sgsnssdk.com", "snssdk.com",
-        "tiktokv.com", "tiktokv-us.com", "tiktokcdn.com", "tiktokcdn-us.com", "bytegecko-i18n.com",
+        "tiktokcdn.com", "tiktokcdn-us.com", "bytegecko-i18n.com",
         "g-p-static.com", "pstap.com", "pstatp.com", "tiktok-row.org", "akamaized.net"
     )
 
@@ -89,7 +89,8 @@ object VideoGate {
         val bdSuffix = byteDanceSuffixes.firstOrNull { endsWithSuffix(domain, it) }
         if (bdSuffix != null) {
             val firstLabel = domain.substringBefore('.')
-            if (videoEdgeRegex.matches(firstLabel)) {
+            val isTiktokCdn = bdSuffix == "tiktokcdn.com" || bdSuffix == "tiktokcdn-us.com"
+            if (!isTiktokCdn && videoEdgeRegex.matches(firstLabel)) {
                 return GateResult(true, "Dibuka: server video ByteDance ($firstLabel)")
             }
             val subTokens = DomainAiAnalyzer.tokenize(domain.removeSuffix(bdSuffix).trimEnd('.') + ".x")
